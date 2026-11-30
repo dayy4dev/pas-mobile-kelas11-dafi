@@ -1,4 +1,6 @@
+import 'package:dafi_23/components/cart_icon_button.dart';
 import 'package:dafi_23/components/custom_appbar.dart';
+import 'package:dafi_23/controllers/keranjang_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:dafi_23/routes.dart';
@@ -8,11 +10,15 @@ class HomePage extends StatelessWidget {
   HomePage({super.key});
 
   final controller = Get.put(ListMakananController());
+  final keranjangController = KeranjangController.to;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppbar(title: "List Makanan"),
+      appBar: CustomAppbar(
+        title: "List Makanan",
+        actions: const [CartIconButton()],
+      ),
       body: Container(
         margin: const EdgeInsets.all(16),
         // height: 200,
@@ -52,7 +58,29 @@ class HomePage extends StatelessWidget {
                           "Rp. ${makanan.hargaMakanan}",
                           style: TextStyle(fontSize: 14),
                         ),
-                        trailing: Icon(Icons.arrow_forward),
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            IconButton(
+                              tooltip: 'Tambah ke Keranjang',
+                              constraints: const BoxConstraints(
+                                minWidth: 44,
+                                minHeight: 44,
+                              ),
+                              icon: const Icon(Icons.add_shopping_cart),
+                              onPressed: () {
+                                keranjangController.tambahItem(makanan);
+                                Get.snackbar(
+                                  'Keranjang',
+                                  '${makanan.namaMakanan} ditambahkan ke keranjang',
+                                  snackPosition: SnackPosition.BOTTOM,
+                                  duration: const Duration(seconds: 2),
+                                );
+                              },
+                            ),
+                            const Icon(Icons.arrow_forward),
+                          ],
+                        ),
                       ),
                     ),
                   ),

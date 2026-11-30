@@ -1,6 +1,9 @@
+import 'package:dafi_23/components/cart_icon_button.dart';
 import 'package:dafi_23/components/info_section.dart';
 import 'package:dafi_23/components/price_text.dart';
+import 'package:dafi_23/controllers/keranjang_controller.dart';
 import 'package:dafi_23/controllers/transaksi_makanan_controller.dart';
+import 'package:dafi_23/models/list_makanan_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -8,11 +11,15 @@ class DetailmakananPage extends StatelessWidget {
   DetailmakananPage({super.key});
 
   final controller = Get.put(DetailMakananController());
+  final keranjangController = KeranjangController.to;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(controller.namaMakanan)),
+      appBar: AppBar(
+        title: Text(controller.namaMakanan),
+        actions: const [CartIconButton()],
+      ),
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -84,6 +91,48 @@ class DetailmakananPage extends StatelessWidget {
                     onPressed: controller.bayar,
                     child: const Text(
                       'Bayar',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                SizedBox(
+                  width: double.infinity,
+                  height: 48,
+                  child: OutlinedButton.icon(
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: const Color.fromARGB(255, 71, 71, 71),
+                      side: const BorderSide(
+                        color: Color.fromARGB(255, 71, 71, 71),
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(3),
+                      ),
+                    ),
+                    onPressed: () {
+                      final makanan = MakananModel(
+                        namaMakanan: controller.namaMakanan,
+                        hargaMakanan: controller.hargaMakanan,
+                        gambarMakanan: controller.gambarMakanan,
+                        deskripsi: controller.deskripsi,
+                      );
+                      keranjangController.tambahItem(
+                        makanan,
+                        jumlah: controller.jumlah.value,
+                      );
+                      Get.snackbar(
+                        'Keranjang',
+                        '${controller.jumlah.value}x ${controller.namaMakanan} ditambahkan ke keranjang',
+                        snackPosition: SnackPosition.BOTTOM,
+                        duration: const Duration(seconds: 2),
+                      );
+                    },
+                    icon: const Icon(Icons.add_shopping_cart),
+                    label: const Text(
+                      'Tambah ke Keranjang',
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w500,

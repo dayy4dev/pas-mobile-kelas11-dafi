@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:dafi_23/controllers/main_menu_controller.dart';
+import 'package:dafi_23/routes.dart';
 import 'package:get/get.dart';
 
 class MainMenuPage extends StatelessWidget {
@@ -40,6 +41,14 @@ class MainMenuPage extends StatelessWidget {
                 onTap: () {
                   menuDrawerController.changePage(2);
                   Get.back();
+                },
+              ),
+              ListTile(
+                title: Text('Keranjang'),
+                leading: Icon(Icons.shopping_cart_outlined),
+                onTap: () {
+                  Get.back();
+                  Get.toNamed(Routes.keranjang);
                 },
               ),
             ],
