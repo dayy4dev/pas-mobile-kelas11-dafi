@@ -13,9 +13,10 @@ class DetailmakananPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text(controller.namaMakanan)),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
+      body: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
           Container(
             alignment: Alignment.center,
             child: Image.network(
@@ -69,15 +70,38 @@ class DetailmakananPage extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 16),
-                // Obx agar teksnya ikut berubah saat jumlah berubah.
-                Obx(
-                  () => InfoSection(
-                    title: 'Struk Transaksi',
-                    content:
-                        'Subtotal = Rp ${controller.subtotal}\n'
-                        'PPN (5%) = Rp ${controller.ppn}\n'
-                        'Total Bayar = Rp ${controller.total}\n',
+                SizedBox(
+                  width: double.infinity,
+                  height: 48,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color.fromARGB(255, 71, 71, 71),
+                      foregroundColor: Colors.white,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(3),
+                      ),
+                    ),
+                    onPressed: controller.bayar,
+                    child: const Text(
+                      'Bayar',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
                   ),
+                ),
+                const SizedBox(height: 16),
+                Obx(
+                  () => controller.sudahBayar.value
+                      ? InfoSection(
+                          title: 'Rincian Pembayaran',
+                          content:
+                              'Subtotal = Rp ${controller.hasilSubtotal.value}\n'
+                              'PPN (5%) = Rp ${controller.hasilPpn.value}\n'
+                              'Total Bayar = Rp ${controller.hasilTotal.value}\n',
+                        )
+                      : const SizedBox.shrink(),
                 ),
               ],
             ),
@@ -85,6 +109,7 @@ class DetailmakananPage extends StatelessWidget {
 
           Padding(padding: EdgeInsets.all(16), child: Column()),
         ],
+        ),
       ),
     );
   }

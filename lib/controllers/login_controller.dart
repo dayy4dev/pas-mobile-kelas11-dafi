@@ -38,9 +38,6 @@ class LoginController extends GetxController{
           if(loginModel.value?.status == true){
             Get.snackbar("berhasil", loginModel.value!.message.toString());
             // pindah ke main menu
-            // get.off karena login nya di close
-            // carilah satu free api (sport db) yang return nya adalah json array
-            // di push ke git jam 10.30 
             Get.offNamed(Routes.mainMenu);
           }else{
             Get.snackbar("gagal", loginModel.value!.message.toString());
@@ -53,8 +50,9 @@ class LoginController extends GetxController{
 
 
       } catch (e) {
+        isLoading.value = false;
         Get.snackbar("gagal", e.toString());
-        print("error nya "+e.toString());
+        debugPrint("error nya $e");
       }
 
     }

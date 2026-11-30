@@ -7,6 +7,10 @@ class DetailMakananController extends GetxController {
   late String deskripsi;
 
   final RxInt jumlah = 1.obs;
+  final RxBool sudahBayar = false.obs;
+  final RxDouble hasilSubtotal = 0.0.obs;
+  final RxDouble hasilPpn = 0.0.obs;
+  final RxDouble hasilTotal = 0.0.obs;
   
   @override
   void onInit() {
@@ -34,4 +38,11 @@ class DetailMakananController extends GetxController {
 
   double get total => subtotal + ppn;
 
+  /// Calculates and stores the payment summary when the Pay button is pressed.
+  void bayar() {
+    hasilSubtotal.value = subtotal;
+    hasilPpn.value = ppn;
+    hasilTotal.value = total;
+    sudahBayar.value = true;
+  }
 }

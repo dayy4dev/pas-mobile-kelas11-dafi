@@ -20,23 +20,25 @@ class CustomProfileItem extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Icon(icon, color: const Color.fromARGB(255, 58, 58, 58), size: 26),
-          SizedBox(width: 24),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: TextStyle(color: const Color.fromARGB(255, 17, 17, 17), fontSize: 18),
-              ),
-              SizedBox(height: 4),
-              Text(
-                value,
-                style: TextStyle(
-                  fontSize: 16,
-                  color: const Color.fromARGB(255, 58, 58, 58),
+          const SizedBox(width: 24),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: const TextStyle(color: Color.fromARGB(255, 17, 17, 17), fontSize: 18),
                 ),
-              ),
-            ],
+                const SizedBox(height: 4),
+                Text(
+                  value,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    color: Color.fromARGB(255, 58, 58, 58),
+                  ),
+                ),
+              ],
+            ),
           ),
         ],
       ),
