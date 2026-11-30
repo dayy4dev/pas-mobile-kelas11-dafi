@@ -1,5 +1,6 @@
 import 'package:dafi_23/controllers/keranjang_controller.dart';
 import 'package:dafi_23/routes.dart';
+import 'package:dafi_23/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -18,7 +19,7 @@ class CartIconButton extends StatelessWidget {
         icon: Stack(
           clipBehavior: Clip.none,
           children: [
-            const Icon(Icons.shopping_cart_outlined),
+            const Icon(Icons.shopping_bag_outlined),
             if (count > 0)
               Positioned(
                 right: -6,
@@ -26,7 +27,7 @@ class CartIconButton extends StatelessWidget {
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
                   decoration: BoxDecoration(
-                    color: Colors.red.shade700,
+                    color: AppTheme.accent,
                     borderRadius: BorderRadius.circular(10),
                   ),
                   constraints: const BoxConstraints(minWidth: 18, minHeight: 18),

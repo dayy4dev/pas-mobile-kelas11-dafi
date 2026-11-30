@@ -1,6 +1,8 @@
 import 'package:dafi_23/controllers/keranjang_controller.dart';
+import 'package:dafi_23/menus/home_page.dart';
 import 'package:dafi_23/models/list_makanan_model.dart';
 import 'package:dafi_23/pages/keranjang_page.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 
@@ -8,15 +10,16 @@ void main() {
   final sampleFood = MakananModel(
     namaMakanan: 'Nasi Goreng Spesial',
     hargaMakanan: 25000,
-    gambarMakanan: 'https://example.com/nasgor.jpg',
+    gambarMakanan: 'assets/images/nasi_goreng.jpg',
     deskripsi: 'Nasi goreng lezat',
   );
 
   final secondFood = MakananModel(
     namaMakanan: 'Es Teh Manis Jumbo',
     hargaMakanan: 8000,
-    gambarMakanan: 'https://example.com/esteh.jpg',
+    gambarMakanan: 'assets/images/es_teh_manis.jpg',
     deskripsi: 'Teh manis segar',
+    kategori: 'Minuman',
   );
 
   setUp(() {
@@ -109,23 +112,45 @@ void main() {
       );
 
       expect(find.text('Nasi Goreng Spesial'), findsOneWidget);
-      expect(find.text('Rp 50000'), findsNWidgets(2));
+      expect(find.text('Rp 50.000'), findsNWidgets(2));
       expect(find.text('Subtotal'), findsOneWidget);
       expect(find.text('Diskon (10%)'), findsOneWidget);
-      expect(find.text('-Rp 5000'), findsOneWidget);
+      expect(find.text('-Rp 5.000'), findsOneWidget);
       expect(find.text('PPN (5%)'), findsOneWidget);
       expect(find.text('Total Bayar'), findsOneWidget);
 
       await tester.tap(find.byTooltip('Tambah jumlah'));
       await tester.pump();
       expect(controller.items.first.jumlah, 3);
-      expect(find.text('Rp 75000'), findsNWidgets(2));
+      expect(find.text('Rp 75.000'), findsNWidgets(2));
 
       await tester.tap(find.text('Checkout'));
       await tester.pumpAndSettle();
 
       expect(find.text('Konfirmasi Checkout'), findsOneWidget);
       expect(find.text('Konfirmasi Bayar'), findsOneWidget);
+    });
+  });
+
+  group('HomePage', () {
+    testWidgets('filters menu by category and adds item to cart', (tester) async {
+      await tester.pumpWidget(
+        GetMaterialApp(home: HomePage()),
+      );
+
+      expect(find.text('Nasi Goreng Spesial'), findsOneWidget);
+
+      await tester.tap(find.widgetWithText(ChoiceChip, 'Minuman'));
+      await tester.pump();
+
+      expect(find.text('Es Teh Manis Jumbo'), findsOneWidget);
+      expect(find.text('Nasi Goreng Spesial'), findsNothing);
+
+      await tester.tap(find.text('Tambah').first);
+      await tester.pumpAndSettle(const Duration(seconds: 3));
+
+      expect(KeranjangController.to.totalItem, 1);
+      expect(find.text('1 item di keranjang'), findsOneWidget);
     });
   });
 }

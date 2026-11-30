@@ -1,38 +1,91 @@
 import 'package:dafi_23/models/list_makanan_model.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class ListMakananController extends GetxController {
-  // buat data datanya
-  RxList<MakananModel> listMakanan = [
+  final TextEditingController searchController = TextEditingController();
+  final RxString searchQuery = ''.obs;
+  final RxString selectedCategory = 'Semua'.obs;
+
+  final RxList<MakananModel> listMakanan = [
     MakananModel(
       namaMakanan: "Nasi Goreng Spesial",
       hargaMakanan: 25000,
-      gambarMakanan: "https://akcdn.detik.net.id/community/media/visual/2022/11/25/resep-nasi-goreng-seafood_43.jpeg?w=700&q=90",
-      deskripsi: "Nasi goreng bumbu rempah dengan telur mata sapi, ayam suwir, dan kerupuk.",
+      gambarMakanan: "assets/images/nasi_goreng.jpg",
+      deskripsi:
+          "Nasi goreng bumbu rempah dengan telur mata sapi, ayam suwir, dan kerupuk.",
+      kategori: "Makanan",
     ),
     MakananModel(
       namaMakanan: "Ayam Bakar Madu",
       hargaMakanan: 30000,
-      gambarMakanan: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3PvAPlM3nPBwwSjhoxoNo4RTPUaj2PL0mKHDTPsLlR_axPapnK6Vhn5k&s=10",
-      deskripsi: "Ayam bakar olesan madu murni lengkap dengan sambal terasi dan lalapan.",
+      gambarMakanan: "assets/images/ayam_bakar.jpg",
+      deskripsi:
+          "Ayam bakar olesan madu murni lengkap dengan sambal terasi dan lalapan.",
+      kategori: "Makanan",
     ),
     MakananModel(
       namaMakanan: "Sate Ayam Madura",
       hargaMakanan: 28000,
-      gambarMakanan: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6EoVEfuiC0popmi5kR5T9Daci2eHROQcRvFjdUMkl-eHRnB7y0Nf9U8Q&s=10",
-      deskripsi: "10 tusuk sate ayam daging pilihan dengan siraman bumbu kacang kental.",
+      gambarMakanan: "assets/images/sate_ayam.jpg",
+      deskripsi:
+          "10 tusuk sate ayam daging pilihan dengan siraman bumbu kacang kental.",
+      kategori: "Makanan",
     ),
     MakananModel(
       namaMakanan: "Mie Ayam Bakso",
       hargaMakanan: 20000,
-      gambarMakanan: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSOLE9IW03WA6xBO1509rO-i3Gg5dP-kmSSy6UfHZj9Q&s=10",
-      deskripsi: "Mie kenyal dengan topping ayam kecap, sawi hijau, dan 2 butir bakso sapi.",
+      gambarMakanan: "assets/images/mie_ayam_bakso.jpg",
+      deskripsi:
+          "Mie kenyal dengan topping ayam kecap, sawi hijau, dan 2 butir bakso sapi.",
+      kategori: "Makanan",
     ),
     MakananModel(
       namaMakanan: "Es Teh Manis Jumbo",
       hargaMakanan: 8000,
-      gambarMakanan: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQq7Cp8lCtd1QRMgFAhdBq9gk14yPUhoa9A9Kmc2ZqYzA&s=10",
-      deskripsi: "Minuman teh melati segar dengan gula asli dan es batu kristal.",
+      gambarMakanan: "assets/images/es_teh_manis.jpg",
+      deskripsi:
+          "Minuman teh melati segar dengan gula asli dan es batu kristal.",
+      kategori: "Minuman",
     ),
   ].obs;
+
+  /// Menu items filtered by [selectedCategory] and [searchQuery].
+  List<MakananModel> get filteredMakanan {
+    final query = searchQuery.value.trim().toLowerCase();
+    final category = selectedCategory.value;
+
+    return listMakanan.where((item) {
+      final matchesCategory =
+          category == 'Semua' || item.kategori == category;
+      final matchesQuery = query.isEmpty ||
+          item.namaMakanan.toLowerCase().contains(query) ||
+          item.deskripsi.toLowerCase().contains(query);
+      return matchesCategory && matchesQuery;
+    }).toList();
+  }
+
+  void setSearchQuery(String value) {
+    searchQuery.value = value;
+  }
+
+  void clearSearch() {
+    searchController.clear();
+    searchQuery.value = '';
+  }
+
+  void setCategory(String category) {
+    selectedCategory.value = category;
+  }
+
+  void resetFilters() {
+    clearSearch();
+    selectedCategory.value = 'Semua';
+  }
+
+  @override
+  void onClose() {
+    searchController.dispose();
+    super.onClose();
+  }
 }

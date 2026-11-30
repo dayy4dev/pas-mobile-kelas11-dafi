@@ -1,3 +1,5 @@
+import 'package:dafi_23/theme/app_theme.dart';
+import 'package:dafi_23/utils/currency_formatter.dart';
 import 'package:flutter/material.dart';
 
 class PriceText extends StatelessWidget {
@@ -9,17 +11,17 @@ class PriceText extends StatelessWidget {
     super.key,
     required this.price,
     this.fontSize = 18,
-    this.color = Colors.green,
+    this.color = AppTheme.success,
   });
 
   @override
   Widget build(BuildContext context) {
     return Text(
-      'Rp $price',
+      formatRupiah(price),
       style: TextStyle(
         fontSize: fontSize,
         color: color,
-        fontWeight: FontWeight.w600,
+        fontWeight: FontWeight.w700,
       ),
     );
   }

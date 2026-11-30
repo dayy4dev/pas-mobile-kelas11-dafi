@@ -1,4 +1,5 @@
 import 'package:dafi_23/routes.dart';
+import 'package:dafi_23/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/route_manager.dart';
 
@@ -14,7 +15,8 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
-      title: "My PAS App",
+      title: "PAS Kuliner",
+      theme: AppTheme.lightTheme,
       initialRoute: Routes.login,
       getPages: Routes.myPages,
     );

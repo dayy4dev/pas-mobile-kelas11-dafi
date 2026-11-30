@@ -3,12 +3,14 @@ class MakananModel {
   double hargaMakanan;
   String gambarMakanan;
   String deskripsi;
+  String kategori;
 
-  //constructor - agar bisa langsung diisikan saat membuat object
+  // Constructor for creating food or drink menu items.
   MakananModel({
     required this.namaMakanan,
     required this.hargaMakanan,
     required this.gambarMakanan,
     required this.deskripsi,
+    this.kategori = 'Makanan',
   });
 }

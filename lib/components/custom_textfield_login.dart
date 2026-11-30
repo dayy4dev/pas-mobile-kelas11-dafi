@@ -1,8 +1,5 @@
+import 'package:dafi_23/theme/app_theme.dart';
 import 'package:flutter/material.dart';
-
-const Color _fieldColor = Color.fromARGB(255, 197, 197, 197);
-const Color _accentBlue = Color(0xFF66C0F4);
-const Color _textMuted = Color.fromARGB(255, 34, 34, 34);
 
 class CustomTextFieldLogin extends StatelessWidget {
   final String label;
@@ -23,29 +20,42 @@ class CustomTextFieldLogin extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: TextStyle(color: _textMuted, fontSize: 13)),
-        SizedBox(height: 6),
+        Text(
+          label,
+          style: const TextStyle(
+            color: AppTheme.inkPrimary,
+            fontSize: 13,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        const SizedBox(height: 8),
         TextField(
           controller: controller,
           obscureText: obscureText,
-          style: TextStyle(color: const Color.fromARGB(255, 0, 0, 0), fontSize: 14),
+          style: const TextStyle(color: AppTheme.inkPrimary, fontSize: 15),
           decoration: InputDecoration(
             hintText: hintText,
-            hintStyle: TextStyle(color: const Color.fromARGB(60, 48, 47, 47), fontSize: 14),
+            hintStyle: const TextStyle(
+              color: AppTheme.inkSecondary,
+              fontSize: 14,
+            ),
             filled: true,
-            fillColor: _fieldColor,
-            contentPadding: EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+            fillColor: AppTheme.surfaceWarm,
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 15,
+            ),
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.all(Radius.circular(3)),
-              borderSide: BorderSide(color: Color(0xFF3D5A73)),
+              borderRadius: BorderRadius.circular(12),
+              borderSide: const BorderSide(color: AppTheme.border),
             ),
             enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.all(Radius.circular(3)),
-              borderSide: BorderSide(color: Color(0xFF3D5A73)),
+              borderRadius: BorderRadius.circular(12),
+              borderSide: const BorderSide(color: AppTheme.border),
             ),
             focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.all(Radius.circular(3)),
-              borderSide: BorderSide(color: _accentBlue, width: 1.5),
+              borderRadius: BorderRadius.circular(12),
+              borderSide: const BorderSide(color: AppTheme.accent, width: 1.5),
             ),
           ),
         ),
